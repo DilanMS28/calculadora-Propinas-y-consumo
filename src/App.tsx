@@ -1,7 +1,10 @@
 import MenuItem from "./components/menuItem"
+import useOrder from "./hooks/useOrder";
 import { menuItems } from "./data/db"
 
 export default function App() {
+
+  const {addItem} = useOrder();
 
   return (
     <>
@@ -15,7 +18,7 @@ export default function App() {
           <h2 className="text-4xl font-black">Menú</h2>
           <div className="space-y-3 mt-10">
             {menuItems.map(item => (
-              <MenuItem key={item.id} item={item} />
+              <MenuItem key={item.id} item={item} addItem={addItem}/>
             ))}
           </div>
         </div>
