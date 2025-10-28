@@ -15,8 +15,13 @@ export default function useOrder() {
     }
   }
 
+  function removeItem(id: MenuItem["id"]){
+     setOrder( order.filter( item => item.id !== id));
+  }
+
   return {
     order,
     addItem,
+    removeItem
   };
 }
