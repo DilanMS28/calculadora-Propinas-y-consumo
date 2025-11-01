@@ -5,9 +5,10 @@ import { formatCurrency } from "../helpers";
 type OrderTotalsProps = {
     order: OrderItem[];
     tip:number;
+    placeOrder: () => void;
 }
 
-export default function OrderTotals({order, tip}: OrderTotalsProps) {
+export default function OrderTotals({order, tip, placeOrder}: OrderTotalsProps) {
 
     const subtotalAmount = useMemo( () =>order.reduce( (total, item) => total + (item.price * item.quantity), 0), [order]);
     const tipAmount = useMemo( () => (subtotalAmount * tip),[tip, order]);
@@ -24,8 +25,8 @@ export default function OrderTotals({order, tip}: OrderTotalsProps) {
                 <p>Total a pagar: <span className="font-bold">{formatCurrency(totalAmount)}</span></p>
             </div>
 
-            <button>
-
+            <button onClick={placeOrder} disabled={totalAmount === 0} className="w-full bg-black p-3 uppercase text-white font-bold mt-10 hover:cursor-pointer disabled:opacity-10">
+                Guardar Orden
             </button>
 
         </>

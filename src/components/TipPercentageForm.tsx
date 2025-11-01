@@ -19,18 +19,19 @@ const tipOptions = [
 
 type TipPercentageFormProps = {
     setTip: Dispatch<SetStateAction<number>>
+    tip: number;
 }
 
-export default function TipPercentageForm({setTip}: TipPercentageFormProps) {
+export default function TipPercentageForm({setTip, tip}: TipPercentageFormProps) {
     return (
         <div>
             <h3 className="font-black text-2xl">Propinas: </h3>
 
             <form action="">
-                {tipOptions.map(tip => (
-                    <div className="flex gap-2" key={tip.id}>
-                        <label htmlFor={tip.id}>{tip.label}</label>
-                        <input type="radio" name="tip" value={tip.value} id={tip.id} onChange={(e)=>setTip(+e.target.value)}/>
+                {tipOptions.map(tipOption => (
+                    <div className="flex gap-2" key={tipOption.id}>
+                        <label htmlFor={tipOption.id}>{tipOption.label}</label>
+                        <input type="radio" name="tipOption" value={tipOption.value} id={tipOption.id} onChange={(e)=>setTip(+e.target.value)} checked={tipOption.value === tip}/>
                     </div>
                 ))}
             </form>
