@@ -2,10 +2,12 @@ import MenuItem from "./components/MenuItem";
 import useOrder from "./hooks/useOrder";
 import { menuItems } from "./data/db"
 import OrderContents from "./components/OrderContents";
+import OrderTotals from "./components/OrderTotals";
+import TipPercentageForm from "./components/TipPercentageForm";
 
 export default function App() {
 
-  const {order, addItem, removeItem} = useOrder();
+  const {order, tip, setTip, addItem, removeItem} = useOrder();
 
   return (
     <>
@@ -26,6 +28,10 @@ export default function App() {
 
         <div className="border border-dashed border-slate-300 p-5 space-y-10">
           <OrderContents order={order} removeItem={removeItem}/>
+
+          <TipPercentageForm setTip={setTip} />
+
+          <OrderTotals order={order}  tip={tip} />
 
         </div>
 

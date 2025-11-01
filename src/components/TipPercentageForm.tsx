@@ -1,4 +1,4 @@
-
+import type {Dispatch, SetStateAction} from "react";
 const tipOptions = [
     {
         id: 'tip-10',
@@ -17,7 +17,11 @@ const tipOptions = [
     },
 ]
 
-export default function TipPercentageForm() {
+type TipPercentageFormProps = {
+    setTip: Dispatch<SetStateAction<number>>
+}
+
+export default function TipPercentageForm({setTip}: TipPercentageFormProps) {
     return (
         <div>
             <h3 className="font-black text-2xl">Propinas: </h3>
@@ -26,7 +30,7 @@ export default function TipPercentageForm() {
                 {tipOptions.map(tip => (
                     <div className="flex gap-2" key={tip.id}>
                         <label htmlFor={tip.id}>{tip.label}</label>
-                        <input type="radio" name="tip" value={tip.value} id={tip.id} />
+                        <input type="radio" name="tip" value={tip.value} id={tip.id} onChange={(e)=>setTip(+e.target.value)}/>
                     </div>
                 ))}
             </form>
