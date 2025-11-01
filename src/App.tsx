@@ -7,7 +7,7 @@ import TipPercentageForm from "./components/TipPercentageForm";
 
 export default function App() {
 
-  const {order, tip, setTip, addItem, removeItem, placeOrder} = useOrder();
+  const { order, tip, setTip, addItem, removeItem, placeOrder } = useOrder();
 
   return (
     <>
@@ -21,18 +21,23 @@ export default function App() {
           <h2 className="text-4xl font-black">Menú</h2>
           <div className="space-y-3 mt-10">
             {menuItems.map(item => (
-              <MenuItem key={item.id} item={item} addItem={addItem}/>
+              <MenuItem key={item.id} item={item} addItem={addItem} />
             ))}
           </div>
         </div>
 
         <div className="border border-dashed border-slate-300 p-5 space-y-10">
-          <OrderContents order={order} removeItem={removeItem}/>
+          {order.length > 0 ? (
+            <>
+              <OrderContents order={order} removeItem={removeItem} />
 
-          <TipPercentageForm setTip={setTip} tip={tip}/>
+              <TipPercentageForm setTip={setTip} tip={tip} />
 
-          <OrderTotals order={order}  tip={tip} placeOrder={placeOrder}/>
-
+              <OrderTotals order={order} tip={tip} placeOrder={placeOrder} />
+            </>
+          ) : (
+            <p className="text-center">La orden está vacía</p>
+          )}
         </div>
 
       </main>
